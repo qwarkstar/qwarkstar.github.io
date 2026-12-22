@@ -2,6 +2,8 @@
 
 One stylesheet, `style.css`, covers the portfolio (`/`), R·iving (`/justahead/`) and TrashScan (`/trashscan/`). There is no JavaScript file. Each site changes a few color variables with a class on `<body>`.
 
+When `style.css` changes, raise the number in `style.css?v=2` on all five pages. Browsers keep the old file for a while, and a new page with an old stylesheet looks broken.
+
 ## Direction
 
 | Site | Character | Accent | Main visual |
