@@ -1,6 +1,8 @@
 # Design System
 
-One stylesheet, `style.css`, covers the portfolio (`/`), R·iving (`/justahead/`) and TrashScan (`/trashscan/`). There is no JavaScript file. Each site changes a few color variables with a class on `<body>`.
+One stylesheet, `style.css`, covers the portfolio (`/`), R·iving (`/justahead/`) and TrashScan (`/trashscan/`). Motion is in `motion.js`, which uses GSAP 3.15.1 from the `gsap` folder, so no outside company is contacted. The policy and support pages don't load it. Each site changes a few color variables with a class on `<body>`.
+
+When `style.css` changes, raise the number in `style.css?v=3` on all five pages. Browsers keep the old file for a while, and a new page with an old stylesheet looks broken.
 
 ## Direction
 
@@ -39,7 +41,15 @@ Manrope at 400 to 600 for everything. JetBrains Mono only for figures and code. 
 
 ## Motion
 
-One animation on the whole site: the R·iving train reaches its stop once and the alarm card appears. Everything else is a 160ms hover. `prefers-reduced-motion` turns all of it off.
+Each motion shows something about the project:
+
+- Portfolio: the subway map draws itself, then one train runs on each line. Pointing at the map runs them again.
+- R·iving: the train reaches its stop and the alarm card appears. Further down, the alarm in the app screen switches on and the station counts count up.
+- TrashScan: the sensor reads arrive one at a time.
+- Step lists: a line fills down the list as you scroll.
+- Headings and rows rise a little the first time you reach them.
+
+Nothing loops, scrolling is never taken over, and every page is complete without JavaScript. `prefers-reduced-motion` turns all of it off. When `motion.js` changes, raise the number in `motion.js?v=1`.
 
 ## Accessibility
 
@@ -47,8 +57,8 @@ Text contrast is at least 4.5:1. Focus rings are always visible. The phone menu 
 
 ## Station maps
 
-The maps are SVG drawn from Citylines.co station positions, which are under the ODbL. Keep a Citylines.co and ODbL credit on any page that shows one.
+The maps are SVG drawn from Citylines.co station positions, which are under the ODbL. Keep a Citylines.co and ODbL credit at the bottom of any page that shows one.
 
 ## Avoid
 
-Glows, grain, grid backgrounds, scrolling text strips, scroll effects, pulsing badges, gradient text, made-up numbers, and em dashes.
+Glows, grain, grid backgrounds, scrolling text strips, pinned or slowed scrolling, pulsing badges, gradient text, made-up numbers, and em dashes.

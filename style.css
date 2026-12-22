@@ -1,5 +1,5 @@
 /* One stylesheet for the portfolio, R·iving and TrashScan.
-   Each site sets its own accent and tint on <body>. No JavaScript. */
+   Each site sets its own accent and tint on <body>. Scroll motion is in motion.js. */
 
 :root {
   --bg: #0b0d14;
@@ -30,10 +30,12 @@
 html {
   background: #0b0d14;
   color-scheme: dark;
-  scroll-behavior: smooth;
   scroll-padding-top: 80px;
   -webkit-text-size-adjust: 100%;
 }
+
+/* Smooth only after a click. On page load it would stop links like ./#faq from landing */
+html:focus-within { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
@@ -115,6 +117,8 @@ h3 { font-size: 19px; line-height: 28px; }
 .rows.figures dd { font: 400 15px/28px var(--mono); font-variant-numeric: tabular-nums; }
 .rows a.row { text-decoration: none; transition: background-color 160ms var(--ease); }
 .rows a.row:hover { background: var(--card); }
+.rows a.row h3 { transition: transform 240ms var(--ease); }
+.rows a.row:hover h3 { transform: translateX(8px); }
 
 /* Questions */
 .faq { border-top: 1px solid var(--line); }
@@ -135,6 +139,8 @@ h3 { font-size: 19px; line-height: 28px; }
 
 .footer { border-top: 1px solid var(--line); padding-block: 40px; font-size: 15px; line-height: 24px; color: var(--muted); }
 .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; }
+.footer .credit { margin-top: 4px; font-size: 14px; }
+.footer .credit a { text-decoration: underline; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .footer a { text-decoration: none; }
 .footer a:hover { color: var(--text); }
@@ -146,6 +152,8 @@ h3 { font-size: 19px; line-height: 28px; }
 .tmap text { fill: var(--muted); font: 400 14px var(--sans); stroke: var(--bg); stroke-width: 6; paint-order: stroke; }
 .tmap .here { fill: var(--accent); }
 .tmap text.dest { fill: var(--text); font-weight: 500; font-size: 16px; }
+
+.intro .train { fill: var(--text); opacity: 0; offset-rotate: 0deg; }
 
 /* R·iving hero */
 .arrive { position: relative; overflow: hidden; }
@@ -168,6 +176,10 @@ h3 { font-size: 19px; line-height: 28px; }
 }
 .ring b { display: block; font-size: 22px; line-height: 28px; font-weight: 500; }
 .ring i { display: block; margin-top: 16px; padding: 8px; border-radius: 8px; background: var(--accent); color: #0a0f1c; font: 500 15px/24px var(--sans); text-align: center; }
+.arrive .wrap > *, .intro .wrap > div > *, .hero-grid > div > * { animation: appear 600ms var(--ease) backwards; }
+.arrive .wrap > :nth-child(2), .intro .wrap > div > :nth-child(2), .hero-grid > div > :nth-child(2) { animation-delay: 80ms; }
+.arrive .wrap > :nth-child(3), .intro .wrap > div > :nth-child(3), .hero-grid > div > :nth-child(3) { animation-delay: 160ms; }
+.arrive .wrap > :nth-child(4), .hero-grid > div > :nth-child(4) { animation-delay: 240ms; }
 @keyframes ride { from { offset-distance: 0%; } }
 @keyframes reach { from { fill-opacity: 0.04; } }
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } }
@@ -175,7 +187,11 @@ h3 { font-size: 19px; line-height: 28px; }
 .motto { font-size: clamp(28px, 3.3vw, 40px); line-height: 1.25; letter-spacing: -0.02em; max-width: 22ch; text-wrap: balance; }
 
 /* Numbered steps */
-.steps { counter-reset: s; }
+/* --p is how far down the list you have scrolled. motion.js sets it */
+.steps { counter-reset: s; position: relative; padding-left: 28px; }
+.steps::before, .steps::after { content: ''; position: absolute; left: 4px; top: 0; }
+.steps::before { width: 2px; height: 100%; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 100% calc(var(--p, 1) * 100%) var(--raised); }
+.steps::after { width: 10px; height: 10px; margin: -5px 0 0 -4px; top: calc(var(--p, 1) * 100%); border-radius: 5px; background: var(--text); }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; padding-block: 20px; border-top: 1px solid var(--line); }
 .steps li::before { content: counter(s); font: 400 15px/28px var(--mono); color: var(--accent); }
 .steps p { grid-column: 2; color: var(--soft); margin-top: 4px; }
@@ -189,11 +205,13 @@ h3 { font-size: 19px; line-height: 28px; }
 .alarm { display: flex; align-items: center; gap: 12px; padding: 16px; margin-top: 8px; border-radius: 12px; background: #1b2129; border: 1px solid #485665; }
 .alarm div { flex: 1; color: #bcc7d3; }
 .alarm b { display: block; font-size: 16px; line-height: 24px; font-weight: 500; color: #fff; }
+.alarm, .alarm i { transition: border-color 240ms var(--ease), background-color 240ms var(--ease); }
+.alarm i::after { transition: transform 240ms var(--ease); }
 .alarm.on { border-color: #5594db; }
 .alarm i { width: 40px; height: 24px; padding: 2px; border-radius: 12px; background: #485665; }
 .alarm i::after { content: ''; display: block; width: 20px; height: 20px; border-radius: 10px; background: #fff; }
 .alarm.on i { background: #075dbb; }
-.alarm.on i::after { margin-left: 16px; }
+.alarm.on i::after { transform: translateX(16px); }
 .create { margin: auto 0 16px; padding: 12px; border-radius: 10px; background: #075dbb; border: 1px solid #5594db; font-size: 15px; line-height: 24px; font-weight: 500; text-align: center; }
 .tabs { display: flex; justify-content: space-around; padding-top: 12px; border-top: 1px solid #485665; color: #9caaba; }
 .tabs b { color: #82bdff; font-weight: 500; }
@@ -208,6 +226,8 @@ h3 { font-size: 19px; line-height: 28px; }
 .project > div:first-child .tag { margin-top: 4px; font-size: 19px; color: var(--text); }
 .project > div:first-child p { color: var(--soft); margin-top: 16px; }
 .project > div:first-child .small { color: var(--muted); }
+.project .phone { transition: transform 400ms var(--ease); }
+.project:hover .phone { transform: translateY(-12px); }
 .project .show { background: var(--raised); display: grid; place-items: center; min-height: 432px; }
 .project .show.top { padding-bottom: 0; align-items: start; overflow: hidden; max-height: 480px; }
 
@@ -280,8 +300,12 @@ h3 { font-size: 19px; line-height: 28px; }
   .links[popover] { display: flex; position: static; margin: 0; padding: 0; border: 0; background: none; width: auto; height: auto; overflow: visible; color: var(--soft); }
 }
 
+@media print {
+  *, *::before, *::after { animation: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html:focus-within { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
