@@ -41,7 +41,7 @@
       <p class="soft">Last updated December 22, 2026. Written for R·iving 1.1.0.</p>
       <div class="body">
         <h2>In short</h2>
-        <p>R·iving has no accounts, no ads, no analytics and no server of its own. Your alarms and history are kept on your phone. To search for places, show the map and name a pin, the app has to ask outside services, and this page lists each one and what it receives.</p>
+        <p>R·iving has no accounts, no ads, no analytics and no server of its own. Your alarms and history are kept on your phone. To search for places, show the map and name a pin, the app has to ask outside services, and this page lists each one and what it receives. R·iving is made by Julian Rzezak, who is “we” on this page.</p>
 
         <h2>What stays on your phone</h2>
         <ul>
@@ -56,21 +56,28 @@
         <p>Alarm notifications and the iPhone widget can show the name of your destination on the lock screen or home screen.</p>
 
         <h2>How your location is used</h2>
-        <p>R·iving needs “Always” location access so it can notice that you've arrived while your phone is locked. It follows your location while an alarm is on, and compares it with your alarm on the phone. It also gives your phone's location system the areas to watch. R·iving keeps no history of where you've been.</p>
-        <p>You can change location access at any time in your phone's settings. Without “Always” access, alarms can't work reliably with the phone locked.</p>
+        <p>R·iving needs “Always” location access so it can notice that you've arrived while your phone is locked. It follows your location while an alarm is on, and compares it with your alarm on the phone. It also gives your phone's location system the areas to watch. R·iving keeps no history of where you've been. Your location is used only to ring your alarms, show you on the map and find places near you.</p>
+        <p>Your phone asks for your permission first. You can withdraw it at any time in your phone's settings, under R·iving, then Location. Without “Always” access, alarms can't work reliably with the phone locked. With location off, searches are sent without your position.</p>
+        <p>Notifications are also your choice, and you can turn them off in the same place.</p>
 
         <h2>What is sent, and to whom</h2>
+        <p>The app sends this information directly to each service when you use the feature, and only so the service can answer. It isn't used for advertising, marketing or profiles.</p>
         <p>These services receive the information below, plus your IP address, as any internet service does. R·iving doesn't add your name, an account or an advertising ID.</p>
         <dl class="rows">
           <div><dt>Place search on iPhone</dt><dd>Apple Maps receives what you type and your position rounded to about 1 km. If nothing nearby matches, it searches again without a position. <a href="https://www.apple.com/legal/privacy/data/en/apple-maps/">Apple Maps privacy</a></dd></div>
           <div><dt>Place search on Android</dt><dd>Photon, run by komoot, receives what you type and your position rounded to about 1 km. <a href="https://www.komoot.com/privacy">komoot privacy</a></dd></div>
           <div><dt>Nearby suggestions</dt><dd>When you open search, Photon receives your position rounded to about 11 km, to suggest towns and malls. If no built-in station is near you, the stop service below may receive the same rounded position.</dd></div>
-          <div><dt>Bus and train stops</dt><dd>Stop searches send a position rounded to about 1 km to overpass.private.coffee, or to overpass-api.de if the first doesn't answer. Both serve OpenStreetMap data. <a href="https://private.coffee/privacy.html">Private.coffee privacy</a></dd></div>
+          <div><dt>Bus and train stops</dt><dd>Stop searches send a position rounded to about 1 km to overpass.private.coffee, or to overpass-api.de if the first doesn't answer. Both serve OpenStreetMap data. <a href="https://private.coffee/privacy.html">Private.coffee privacy</a>, <a href="https://www.fossgis.de/datenschutzerkl%C3%A4rung/">overpass-api.de privacy (German)</a></dd></div>
           <div><dt>Naming a pin</dt><dd>When you drop or move a pin, its exact coordinates go to your phone's address service, which is Apple on iPhone and normally Google on Android, to find the address. <a href="https://policies.google.com/privacy">Google privacy</a></dd></div>
           <div><dt>The map</dt><dd>Apple Maps on iPhone and Google Maps on Android load the area you look at.</dd></div>
           <div><dt>Directions</dt><dd>If you ask for directions, Apple Maps opens with your destination.</dd></div>
         </dl>
-        <p>Each service handles what it receives under its own policy.</p>
+        <p>Any service that receives information from R·iving must give it the same or equal protection as this policy and Apple's App Review Guidelines require. We will stop using a service that doesn't. We share nothing else, and with nobody else.</p>
+        <p>If you don't want these services to receive anything, don't search or drop pins, and turn location off for R·iving. The map still loads from Apple or Google.</p>
+
+        <h2>How long information is kept</h2>
+        <p>What is on your phone stays there until you delete it, apart from the items above that have a limit. We receive none of it, so we keep none of it.</p>
+        <p>The services keep their own technical records. Private.coffee says it deletes the logs holding IP addresses within 48 hours. The others explain their practices in the policies linked above.</p>
 
         <h2>Ads, analytics and tracking</h2>
         <p>R·iving 1.1.0 shows no ads and requests none. It has no analytics or crash reporting service, and it doesn't track you across other apps or websites. An inactive copy of Google's ad software is still inside the app from earlier versions. The app doesn't start it. If ads ever come back, this policy will change first.</p>
@@ -78,10 +85,10 @@
 
         <h2>Deleting your data</h2>
         <p>Open Settings, then Location &amp; privacy, then Clear all data. This erases your alarms, profiles, favorites, searches, history and logs. Your language, volume and other settings stay. Deleting the app removes those too.</p>
-        <p>We can't look up or delete your data for you, because we never receive it.</p>
+        <p>We can't look up or delete what is on your phone, because we never receive it. To ask one of the services above to delete something, use the contact in its policy. If you need help with that, email us.</p>
 
         <h2>Older versions</h2>
-        <p>Version 1.0.1 and earlier may send your position to the search and stop services without rounding it, and may use other OpenStreetMap servers (Nominatim, overpass.kumi.systems and maps.mail.ru). Some may have shown ads through Google AdMob. Updating the app stops this.</p>
+        <p>Version 1.0.1 and earlier may send your position to the search and stop services without rounding it, may use Photon instead of Apple Maps for typed searches on iPhone, and may use other OpenStreetMap servers (Nominatim, overpass.kumi.systems and maps.mail.ru). Some may have shown ads through Google AdMob. Updating the app stops this.</p>
 
         <h2>Children</h2>
         <p>R·iving isn't aimed at children under 13 and we don't knowingly collect information from them.</p>
@@ -90,7 +97,7 @@
         <p>The site has no analytics or cookies of its own. It is hosted on GitHub Pages and loads fonts from Google, so both receive your IP address when you visit.</p>
 
         <h2>Changes and contact</h2>
-        <p>When this policy changes, the date at the top changes with it. Questions go to <a href="mailto:julian.rzezak@gmail.com">julian.rzezak@gmail.com</a>.</p>
+        <p>When this policy changes, the date at the top changes with it. If you email us, we use your address and message only to answer you, and we delete them if you ask. Questions, or requests about your data, go to <a href="mailto:julian.rzezak@gmail.com">julian.rzezak@gmail.com</a>.</p>
       </div>
     </div></article>
   </main>
