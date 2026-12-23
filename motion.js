@@ -3,6 +3,12 @@
 gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ duration: 0.7, ease: 'power3.out' });
 
+// To measure the page, GSAP scrolls to the top and back. With smooth scrolling on,
+// some browsers would only do the first half and leave you at the top.
+const root = document.documentElement;
+ScrollTrigger.addEventListener('refreshInit', () => { root.style.scrollBehavior = 'auto'; });
+ScrollTrigger.addEventListener('refresh', () => { root.style.scrollBehavior = ''; });
+
 const $$ = (q) => gsap.utils.toArray(q);
 const mm = gsap.matchMedia();
 
@@ -84,11 +90,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       .to([...bars].slice(0, -1), { scaleY: 1, duration: 0.35, stagger: 0.2 })
       .to(bars[bars.length - 1], { scaleY: 1, duration: 0.7, ease: 'back.out(2.5)' }));
   });
-
-  // Opening a question moves everything under it
-  const refresh = () => ScrollTrigger.refresh();
-  document.addEventListener('toggle', refresh, true);
-  undo.push(() => document.removeEventListener('toggle', refresh, true));
 
   return () => undo.forEach((f) => f());
 });
