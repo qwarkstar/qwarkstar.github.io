@@ -49,7 +49,7 @@ Each motion shows something about the project:
 - Step lists: a line fills down the list as you scroll.
 - Headings and rows rise a little the first time you reach them.
 
-Nothing loops, scrolling is never taken over, and every page is complete without JavaScript. `prefers-reduced-motion` turns all of it off. When `motion.js` changes, raise the number in `motion.js?v=1`.
+Nothing loops, scrolling is never taken over, and every page is complete without JavaScript. `prefers-reduced-motion` turns all of it off. When `motion.js` changes, raise the number in `motion.js?v=2`.
 
 ## Accessibility
 
