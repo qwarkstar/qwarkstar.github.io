@@ -15,12 +15,19 @@
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 }
 
-/* Amber and night blue come from the app icon */
+/* Also on the R·iving card of the portfolio, where this accent only colors the focus ring and selected text */
 .riving {
   --bg: #0a0f1c;
   --card: #111829;
   --raised: #1a2338;
   --accent: #ffcb84;
+}
+
+/* The R·iving pages. Both blues come from the app icon: its pale background and its bell.
+   The bell blue is too dark for text on the page, so text and lines use the pale one */
+body.riving {
+  --accent: #cbe0f7;
+  --bell: #2b72cc;
 }
 
 .trash { --accent: #4cc38a; }
@@ -167,7 +174,7 @@ h3 { font-size: 19px; line-height: 28px; }
   mask-image: linear-gradient(90deg, transparent 18%, #000 42%, #000 80%, transparent);
 }
 .scene .route { stroke: var(--accent); stroke-width: 4; }
-.scene .radius { fill: var(--accent); fill-opacity: 0.16; stroke: var(--accent); stroke-width: 1.5; animation: reach 500ms 2.2s var(--ease) backwards; }
+.scene .radius { fill: var(--bell); fill-opacity: 0.32; stroke: var(--accent); stroke-width: 1.5; animation: reach 500ms 2.2s var(--ease) backwards; }
 .scene .train { fill: var(--text); stroke: var(--bg); stroke-width: 3; offset-rotate: 0deg; animation: ride 2.2s var(--ease) backwards; }
 .ring {
   position: absolute; left: calc(50% + var(--x) + 48px); top: calc(50% + 88px); width: 232px;
@@ -175,7 +182,7 @@ h3 { font-size: 19px; line-height: 28px; }
   box-shadow: 0 16px 40px rgb(4 7 14 / 0.5); animation: appear 400ms 2.3s var(--ease) backwards;
 }
 .ring b { display: block; font-size: 22px; line-height: 28px; font-weight: 500; }
-.ring i { display: block; margin-top: 16px; padding: 8px; border-radius: 8px; background: var(--accent); color: #0a0f1c; font: 500 15px/24px var(--sans); text-align: center; }
+.ring i { display: block; margin-top: 16px; padding: 8px; border-radius: 8px; background: var(--bell); color: #fff; font: 500 15px/24px var(--sans); text-align: center; }
 .arrive .wrap > *, .intro .wrap > div > *, .hero-grid > div > * { animation: appear 600ms var(--ease) backwards; }
 .arrive .wrap > :nth-child(2), .intro .wrap > div > :nth-child(2), .hero-grid > div > :nth-child(2) { animation-delay: 80ms; }
 .arrive .wrap > :nth-child(3), .intro .wrap > div > :nth-child(3), .hero-grid > div > :nth-child(3) { animation-delay: 160ms; }
