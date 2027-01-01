@@ -2,14 +2,14 @@
 
 One stylesheet, `style.css`, covers the portfolio (`/`), R·iving (`/justahead/`) and TrashScan (`/trashscan/`). Motion is in `motion.js`, which uses GSAP 3.15.1 from the `gsap` folder, so no outside company is contacted. The policy and support pages don't load it. Each site changes a few color variables with a class on `<body>`.
 
-When `style.css` changes, raise the number in `style.css?v=3` on all five pages. Browsers keep the old file for a while, and a new page with an old stylesheet looks broken.
+When `style.css` changes, raise the number in `style.css?v=4` on all five pages. Browsers keep the old file for a while, and a new page with an old stylesheet looks broken.
 
 ## Direction
 
 | Site | Character | Accent | Main visual |
 |---|---|---|---|
 | Portfolio (no class) | Quiet, quick to scan | Blue `#8ab8ff` | Map of Boston's subway with Northeastern marked |
-| R·iving (`.riving`) | A night train: drowsy, dependable, a little warm | Amber `#ffcb84`, from the app icon | A train riding into an alarm circle at Back Bay |
+| R·iving (`.riving`) | A night train: drowsy, dependable, calm | Pale blue `#cbe0f7` and bell blue `#2b72cc`, from the app icon | A train riding into an alarm circle at Back Bay |
 | TrashScan (`.trash`) | Practical, on the workbench | Green `#4cc38a` | An example run of sensor reads |
 
 The theme is dark. A light theme is not planned.
@@ -25,8 +25,9 @@ The theme is dark. A light theme is not planned.
 | `--soft` | `#a9afbd` | same | Body text |
 | `--muted` | `#858c9d` | same | Small notes |
 | `--line` | text at 10% | same | Dividers |
+| `--bell` | none | `#2b72cc` | Alarm circle and Dismiss button, with white text |
 
-The accent belongs to the main visual, step numbers and focus rings. The main button is off-white. The phone mockup uses the app's own dark colors, not the site's.
+The accent belongs to the main visual, step numbers and focus rings. On R·iving, `--bell` is too dark for text on the page, so use it only as a fill. The main button is off-white. The phone mockup uses the app's own dark colors, not the site's.
 
 ## Type
 
